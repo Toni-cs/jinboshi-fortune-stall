@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="金博士工地算命摊：闫老三、金博士、小眼镜三兄弟摆摊算命。八字排盘、抽签、黄历、星座、生肖、解梦、姓名、合婚、塔罗、掷筊全都有。力工看事业财运，拆除化解犯冲，钻眼看透人心。不准不要钱！">
+<meta name="keywords" content="金博士,闫老三,小眼镜,算命,八字,抽签,黄历,星座,生肖,解梦,姓名测算,合婚,塔罗,掷筊,工地,力工,拆除,钻眼">
+<title>🔮 金博士工地算命摊 · 力工 拆除 钻眼 · 不准不要钱！！！</title>
+<style>
+/* 金博士工地算命摊 · 视觉层
+   规矩见 ../DESIGN.md：土是故意的，乱不是。
+   颜色只用 token，间距只用 --sp-*，斜面语言：凸=能点，凹=能填，ridge=挂墙。 */
+:root{
+ --navy:#000080;--navy-2:#0000b8;--neon:#39ff14;--magenta:#ff00ff;
+ --helmet:#ffd400;--brick:#e60012;--gold:#ffd700;
+ --paper:#fff8dc;--paper-2:#fffdf0;--ink:#1a1a2e;--tape:rgba(255,240,170,.78);
+ --el-金:#c0c0c0;--el-木:#1a9e3c;--el-水:#222;--el-火:#e60012;--el-土:#e6a817;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:22px;--sp-6:32px;
+ --wrap:1024px;--r-card:14px;--r-btn:10px;--r-in:8px;
+ --font-shout:"Comic Sans MS",楷体,serif;
+ --font-body:"Comic Sans MS","SimSun",宋体,serif;
+ --font-sign:楷体,serif;
+ --font-led:"Courier New",monospace;
+ --bounce:cubic-bezier(.34,1.56,.64,1);
+ --shadow-hard:8px 8px 0 rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);text-align:center;overflow-x:hidden;
+ background:var(--navy) radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/26px 26px,
+ var(--navy) radial-gradient(circle,var(--helmet) 1px,transparent 1.6px) 13px 13px/26px 26px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:14px}
+h1{font-family:var(--font-shout);font-size:clamp(30px,6.5vw,56px);margin:10px 0 var(--sp-1);
+ color:var(--helmet);text-shadow:3px 3px 0 var(--magenta),6px 6px 0 #000;cursor:pointer;letter-spacing:2px}
+h2{font-size:clamp(20px,3.4vw,26px);background:linear-gradient(90deg,var(--brick),#ff7f00,var(--gold));
+ color:#fff;padding:9px var(--sp-3);border:3px outset var(--gold);border-radius:var(--r-btn);
+ text-shadow:2px 2px 0 #000;margin:0 0 var(--sp-4);position:relative}
+h3{margin:10px 0}
+.card{background:linear-gradient(180deg,var(--paper-2),var(--paper));border:5px ridge var(--gold);
+ border-radius:var(--r-card);padding:var(--sp-5);margin:var(--sp-5) 0;position:relative;
+ box-shadow:var(--shadow-hard),inset 0 0 0 2px #fff;text-align:left;scroll-margin-top:64px}
+.card p{line-height:1.75}
+.center{text-align:center}
+.blink{animation:blink 1s steps(2) infinite;color:var(--brick);font-weight:bold}
+@keyframes blink{50%{opacity:0}}
+.marquee{background:#000;color:var(--neon);font-family:var(--font-led);font-size:17px;padding:9px;
+ overflow:hidden;white-space:nowrap;border:3px inset #888;border-radius:6px}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.rainbow{height:8px;border:0;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);
+ margin:var(--sp-4) 0;border-radius:4px}
+.spin-star{display:inline-block;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-mail{display:inline-block;animation:spin 2.2s linear infinite;font-size:26px;vertical-align:middle}
+.tag-new,.tag-hot{display:inline-block;font-size:13px;font-weight:bold;color:#fff;border-radius:4px;
+ padding:1px 7px;vertical-align:super;animation:tagblink .55s steps(2) infinite;transform:rotate(-8deg)}
+.tag-new{background:#ff6600}.tag-hot{background:var(--brick)}
+@keyframes tagblink{50%{opacity:.15;transform:rotate(6deg) scale(1.18)}}
+/* 凸起=能点 */
+button,.btn{background:linear-gradient(#ffe600,#ffb300);border:4px outset var(--gold);
+ border-radius:var(--r-btn);padding:12px var(--sp-5);font-size:18px;font-weight:bold;
+ font-family:inherit;cursor:pointer;color:#7a0000;box-shadow:3px 3px 0 rgba(0,0,0,.35);
+ transition:filter .15s,transform .1s}
+button:active{border-style:inset;transform:translateY(2px);box-shadow:1px 1px 0 rgba(0,0,0,.35)}
+button:hover{filter:brightness(1.12) saturate(1.5)}
+button:disabled{opacity:.55;cursor:wait}
+button.small{padding:8px 14px;font-size:15px;border-width:3px}
+/* 凹陷=能填 */
+input,select{padding:11px;border:3px inset #999;border-radius:var(--r-in);font-size:16px;
+ font-family:inherit;background:#fff;min-height:48px}
+label{font-weight:bold}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.counter{background:#000;color:var(--neon);font-family:var(--font-led);font-weight:bold;
+ padding:4px var(--sp-3);letter-spacing:5px;border:2px inset #555;display:inline-block;border-radius:4px}
+nav{background:linear-gradient(var(--navy-2),var(--navy));border-bottom:4px outset #4169e1;
+ padding:10px 6px;position:sticky;top:0;z-index:60;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+nav a{color:var(--helmet);margin:0 7px;font-weight:bold;text-decoration:none;font-size:16px}
+nav a:hover{color:var(--magenta);text-decoration:underline wavy}
+.musicbar{background:#111;color:var(--neon);font-family:var(--font-led);padding:7px 10px;
+ border:3px inset #555;display:flex;gap:10px;align-items:center;justify-content:center;
+ flex-wrap:wrap;font-size:15px}
+.musicbar button{padding:5px 14px;font-size:15px;border-width:3px}
+/* ===== 手作痕迹：贴歪的、胶带压的、圆珠笔补的（DESIGN.md §8，每屏最多两三处） ===== */
+.tape{position:absolute;width:96px;height:26px;background:var(--tape);z-index:7;pointer-events:none;
+ box-shadow:0 1px 3px rgba(0,0,0,.25);border-left:1px dashed rgba(0,0,0,.15);border-right:1px dashed rgba(0,0,0,.15)}
+.tape.tl{top:-12px;left:26px;transform:rotate(-4deg)}
+.tape.tr{top:-12px;right:26px;transform:rotate(3deg)}
+.hand{font-family:var(--font-sign);color:var(--brick);font-weight:bold;display:inline-block}
+.note{font-family:var(--font-sign);color:var(--brick);font-size:16px;margin:2px 0 10px}
+.note.tilt-l{transform:rotate(-1.2deg)}.note.tilt-r{transform:rotate(1deg)}
+.tilt-l{transform:rotate(-1.4deg)}.tilt-r{transform:rotate(1.2deg)}
+.strike{text-decoration:line-through;text-decoration-color:var(--brick);text-decoration-thickness:3px;color:#888}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;
+ border:4px solid var(--brick);border-radius:50%;color:var(--brick);font-family:var(--font-sign);
+ font-weight:bold;font-size:15px;line-height:1.25;text-align:center;transform:rotate(-9deg);
+ opacity:.88;vertical-align:middle;margin-left:10px;background:rgba(230,0,18,.05)}
+.sticker{display:inline-block;background:var(--helmet);color:#7a0000;font-weight:bold;
+ padding:3px 12px;border:2px dashed var(--brick);border-radius:6px;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.sticker.tilt-l{transform:rotate(-2.5deg)}.sticker.tilt-r{transform:rotate(2deg)}
+/* ===== 摊位场景：阳光是柔影，纸片是硬影 ===== */
+.stall{position:relative;background:linear-gradient(#6ec6ff 0 46%,#b8e6ff 46% 58%,#d9c48f 58% 78%,#b89b5e 78% 100%);
+ border:5px ridge var(--gold);border-radius:var(--r-card);padding:0 var(--sp-3) 18px;overflow:hidden;
+ box-shadow:10px 10px 0 rgba(0,0,0,.55),inset 0 -30px 40px rgba(90,60,0,.35);scroll-margin-top:64px}
+.sun{position:absolute;top:64px;right:16%;font-size:52px;animation:sunspin 14s linear infinite;z-index:1;
+ filter:drop-shadow(0 0 18px #ffe600)}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;font-size:44px;z-index:1;opacity:.92;animation:drift 26s linear infinite alternate}
+.cloud.c1{top:70px;left:4%}.cloud.c2{top:110px;left:38%;font-size:32px;animation-duration:34s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(70px)}}
+.crane{position:absolute;top:56px;left:0;font-size:40px;z-index:1;opacity:.85}
+.awning{height:56px;margin:0 -12px;position:relative;z-index:4;
+ background:repeating-linear-gradient(90deg,var(--brick) 0 44px,#fff 44px 88px);
+ border-bottom:6px dashed var(--gold);box-shadow:0 10px 14px rgba(0,0,0,.35);
+ animation:awning 2.6s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes awning{from{transform:skewX(-.8deg)}to{transform:skewX(.8deg)}}
+.lantern{position:absolute;top:60px;font-size:46px;transform-origin:top center;z-index:5;
+ animation:swing 2.6s cubic-bezier(.45,0,.55,1) infinite alternate;filter:drop-shadow(3px 5px 3px rgba(0,0,0,.35))}
+.lantern.l{left:14px}.lantern.r{right:14px;animation-delay:.7s}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.shout{position:relative;z-index:4;background:#fff;color:var(--brick);font-family:var(--font-shout);
+ font-size:clamp(19px,3.6vw,27px);font-weight:bold;border:4px solid var(--brick);border-radius:12px;
+ padding:8px var(--sp-3);margin:var(--sp-4) auto 2px;max-width:760px;
+ box-shadow:5px 5px 0 rgba(0,0,0,.4);transform:rotate(-1deg)}
+.brothers{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:34px;
+ flex-wrap:wrap;position:relative;z-index:3}
+.brother{position:relative;width:30%;min-width:150px;cursor:pointer}
+.brother .shadow{position:absolute;left:12%;right:12%;bottom:34px;height:22px;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);animation:shadowpulse 2.2s ease-in-out infinite}
+.brother.jin .shadow{animation-duration:2.8s}.brother.xiao .shadow{animation-duration:1.7s}
+@keyframes shadowpulse{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.72);opacity:.5}}
+.brother img{width:100%;max-height:340px;object-fit:contain;position:relative;
+ filter:drop-shadow(6px 10px 5px rgba(0,0,0,.45));transition:transform .3s var(--bounce)}
+.brother:hover img{transform:scale(1.07) rotate(-2deg)}
+/* 三个人节奏故意不一样——不可能同频 */
+.brother.yan img{animation:bob 2.2s cubic-bezier(.45,0,.55,1) infinite}
+.brother.jin img{animation:sway 2.8s cubic-bezier(.45,0,.55,1) infinite}
+.brother.xiao img{animation:bob 1.7s cubic-bezier(.45,0,.55,1) infinite reverse}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-9px)}}
+.brother .nameplate{background:linear-gradient(#ff2222,var(--brick));color:var(--helmet);font-weight:bold;
+ border:3px outset var(--gold);border-radius:var(--r-in);padding:6px;margin-top:2px;
+ box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.bubble{position:absolute;left:50%;bottom:103%;transform:translateX(-50%) scale(0);background:#fff;color:#000;
+ border:3px solid #000;border-radius:14px;padding:8px var(--sp-3);width:max-content;max-width:240px;
+ font-size:15px;transition:transform .25s cubic-bezier(.34,1.8,.64,1);z-index:6;
+ box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.bubble.show{transform:translateX(-50%) scale(1)}
+.table{background:linear-gradient(#a05a24,#8b4513 45%,#5d2e0c);color:var(--helmet);
+ border:4px outset #cd853f;border-radius:var(--r-btn);padding:14px;margin-top:var(--sp-3);
+ font-size:clamp(16px,3vw,20px);font-weight:bold;
+ box-shadow:0 8px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35);position:relative;z-index:3}
+/* ===== 结果签纸 / 表格 / 徽章 ===== */
+.result{background:#fff;border:3px dashed var(--brick);border-radius:12px;padding:18px;
+ margin-top:var(--sp-4);line-height:1.8;display:none}
+.result.show{display:block;animation:pop .35s cubic-bezier(.34,1.4,.64,1)}
+@keyframes pop{from{transform:scale(.93);opacity:0}}
+table{border-collapse:collapse;width:100%;margin:var(--sp-3) 0;background:#fff}
+th,td{border:2px solid #c9a227;padding:9px 8px;text-align:center;vertical-align:middle}
+th{background:linear-gradient(#ffe600,#ffb300);color:#7a0000}
+tr:nth-child(even) td{background:#fffbe8}
+.tblwrap{overflow-x:auto}
+.chip{display:inline-block;border-radius:99px;padding:2px 12px;font-weight:bold;margin:2px;
+ border:2px solid rgba(0,0,0,.35)}
+.el-金{background:#f4f4f4;color:#333}.el-木{background:var(--el-木);color:#fff}
+.el-水{background:#111;color:#fff}.el-火{background:var(--brick);color:#fff}
+.el-土{background:var(--gold);color:#5d2e0c}
+.bigchar{font-size:30px;font-weight:bold;font-family:var(--font-sign)}
+.elembar{display:flex;gap:8px;align-items:center;margin:5px 0}
+.elembar .track{flex:1;height:20px;background:#eee;border:2px inset #bbb;border-radius:5px;overflow:hidden}
+.elembar .fill{height:100%;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.elembar .num{min-width:52px;font-weight:bold}
+.poem{font-size:21px;text-align:center;line-height:2.1;font-family:var(--font-sign);color:#7a0000}
+.badge{background:var(--magenta);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:bold}
+.scorebig{font-size:52px;font-weight:bold;color:var(--brick);text-shadow:2px 2px 0 var(--gold);line-height:1.1}
+.stars{color:#ff9800;font-size:20px;letter-spacing:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.biz{border:4px outset #ccc;border-radius:12px;padding:18px;text-align:center;background:#fff;
+ box-shadow:4px 4px 0 rgba(0,0,0,.18)}
+.biz.ligong{background:#eaffea}.biz.chaichu{background:#ffecec}.biz.zuanyan{background:#e8f0ff}
+.biz .big{font-size:46px}
+.pick{border:4px outset #ccc;border-radius:12px;padding:12px 6px;text-align:center;background:#fff;
+ cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.pick:hover{filter:brightness(1.06)}
+.pick.sel{border-color:var(--brick);background:#fff0f0;outline:3px solid var(--gold)}
+.pick .ico{font-size:34px;display:block}
+.mini{border:3px outset #d8c26a;border-radius:12px;padding:14px;background:#fff;
+ box-shadow:3px 3px 0 rgba(0,0,0,.15)}
+.mini.top{border-color:var(--brick);background:#fff7e0}
+.mini h4{margin:4px 0 8px;font-size:19px}
+.barline{display:flex;gap:6px;align-items:center;font-size:14px;margin:3px 0}
+.barline .track{flex:1;height:13px;background:#eee;border:1px solid #bbb;border-radius:4px;overflow:hidden}
+.barline .fill{height:100%}
+.rank{margin:0;padding-left:26px;line-height:2;font-size:17px}
+.rank li::marker{color:var(--brick);font-weight:bold}
+/* 广告条：土，但点进去是真功能 */
+.ad{border:5px dashed var(--magenta);background:repeating-linear-gradient(45deg,#fff200 0 26px,#ffe600 26px 52px);
+ border-radius:var(--r-btn);padding:14px;margin:var(--sp-5) 0;box-shadow:6px 6px 0 rgba(0,0,0,.5);cursor:pointer}
+.ad .adtitle{font-size:clamp(22px,4.4vw,34px);font-weight:bold;color:var(--brick);
+ font-family:var(--font-shout);text-shadow:2px 2px 0 #fff;animation:adshake 1.6s ease-in-out infinite}
+@keyframes adshake{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) scale(1.02)}}
+.ad small{color:#555}
+/* 签筒 / 转盘 / 留言 */
+.tube{display:inline-block;font-size:72px;cursor:pointer;filter:drop-shadow(4px 6px 3px rgba(0,0,0,.4))}
+.tube.shaking{animation:shake .12s linear 12}
+@keyframes shake{25%{transform:rotate(-10deg) translateY(-5px)}75%{transform:rotate(10deg)}}
+.issue{border-left:8px solid var(--gold);background:#fff;padding:10px 14px;margin:8px 0;border-radius:var(--r-in)}
+.msg{background:#fff;border:2px inset #ccc;border-radius:var(--r-in);padding:10px;margin:8px 0}
+.wheel{width:220px;height:220px;border-radius:50%;margin:14px auto;border:8px ridge var(--gold);
+ background:conic-gradient(red 0 45deg,orange 45deg 90deg,yellow 90deg 135deg,green 135deg 180deg,cyan 180deg 225deg,blue 225deg 270deg,purple 270deg 315deg,magenta 315deg);
+ transition:transform 4s cubic-bezier(.1,.8,.2,1);display:flex;align-items:center;justify-content:center;
+ font-size:46px;box-shadow:6px 8px 0 rgba(0,0,0,.4)}
+/* 塔罗翻牌 */
+.tarotrow{display:flex;gap:var(--sp-4);justify-content:center;flex-wrap:wrap;margin-top:var(--sp-4)}
+.tcard{width:180px;height:280px;perspective:900px}
+.tinner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.34,1.3,.64,1);transform-style:preserve-3d}
+.tcard.flipped .tinner{transform:rotateY(180deg)}
+.tface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ border-radius:14px;border:5px ridge var(--gold);padding:14px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:8px;text-align:center}
+.tback{background:repeating-linear-gradient(45deg,var(--navy) 0 18px,var(--navy-2) 18px 36px);
+ color:var(--helmet);font-size:54px;box-shadow:5px 6px 0 rgba(0,0,0,.4)}
+.tback small{font-size:16px;font-weight:bold}
+.tfront{background:linear-gradient(180deg,var(--paper-2),#ffe9a8);transform:rotateY(180deg);
+ box-shadow:5px 6px 0 rgba(0,0,0,.4)}
+.tfront .pos{font-weight:bold;color:#7a0000}
+.tfront .tname{font-size:27px;font-weight:bold;font-family:var(--font-sign)}
+.tfront .orig{color:#666;font-size:14px}
+.tfront .mean{font-size:15px;line-height:1.6}
+.tfront.rev .tname{transform:rotate(180deg)}
+/* 掷筊 */
+.beirow{display:flex;gap:34px;justify-content:center;align-items:flex-end;margin:20px 0;min-height:120px}
+.bei{width:92px;height:48px;border-radius:92px 92px 8px 8px;position:relative;
+ background:linear-gradient(180deg,#ff4d4d,var(--brick) 60%,#8f000c);border:3px solid #6d0009;
+ box-shadow:0 10px 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;
+ color:var(--helmet);font-weight:bold;font-size:19px;transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+.bei.flat{background:linear-gradient(180deg,#f3d9a4,#d9a75e);color:#5d2e0c;transform:rotate(180deg)}
+.bei.tossing{animation:toss .9s cubic-bezier(.3,.7,.4,1)}
+.bei.tossing.b2{animation-delay:.12s}
+@keyframes toss{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-110px) rotate(540deg)}
+ 70%{transform:translateY(0) rotate(900deg)}85%{transform:translateY(-22px) rotate(980deg)}100%{transform:translateY(0) rotate(1080deg)}}
+/* 假弹窗 / 拖尾 / 红包雨 */
+.fakepop{position:fixed;right:14px;bottom:14px;z-index:90;width:min(320px,88vw);background:#fff200;
+ border:5px ridge var(--magenta);border-radius:12px;padding:16px 14px 12px;text-align:center;
+ box-shadow:8px 8px 0 rgba(0,0,0,.55);display:none;animation:pop .4s cubic-bezier(.34,1.6,.64,1)}
+.fakepop.show{display:block}
+.fakepop .x{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;padding:0;
+ background:var(--brick);color:#fff;font-size:20px;border:3px outset #fff}
+.fakepop b{font-size:23px;color:var(--brick)}
+.trail{position:fixed;pointer-events:none;z-index:95;font-size:17px;animation:trailfall .85s ease-out forwards}
+@keyframes trailfall{to{transform:translateY(34px) rotate(160deg) scale(.3);opacity:0}}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:99;display:none;overflow:hidden}
+.rain span{position:absolute;top:-60px;font-size:38px;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.friendlinks a{display:inline-block;margin:5px;padding:7px 13px;background:var(--navy);
+ color:var(--helmet);border:3px outset #4169e1;border-radius:var(--r-in);font-weight:bold;text-decoration:none}
+.friendlinks a:hover{color:var(--magenta)}
+footer{color:#fff;padding:24px 8px;line-height:2}
+footer a{color:var(--helmet)}
+.declare{font-family:var(--font-shout);color:var(--brick);font-size:19px;font-weight:bold;line-height:1.9}
+@media(max-width:720px){
+ .grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(3,1fr)}
+ .brother{width:31%;min-width:102px}.brother img{max-height:205px}
+ input,select{width:100%}button{min-height:52px;font-size:19px}
+ .card{padding:16px 13px}.tcard{width:150px;height:238px}
+ .row label{width:100%;text-align:left}.row label input,.row label select{margin-top:4px}
+ nav a{font-size:15px}.seal{width:62px;height:62px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#stall">🏮 算命摊</a><a href="#price">💰 价目表</a><a href="#almanac">📜 今日黄历</a><a href="#birth">🎂 生辰八字</a><a href="#sign">🎋 抽签</a><a href="#daily">📅 每日运势</a><a href="#ask">❓ 问事</a><a href="#constellation">♈ 星座</a><a href="#zodiacYear">🐲 生肖运程</a><a href="#dream">💤 解梦</a><a href="#name">✍️ 姓名测算</a><a href="#match">💘 合婚配对</a><a href="#tarot">🃏 工地塔罗</a><a href="#jiaobei">🌙 掷筊</a><a href="#github">🐙 工地巡查</a><a href="#wheelCard">🎡 转盘</a><a href="#guestbook">📖 留言簿</a>
+</nav>
+<div class="musicbar">🎵 背景音乐：《工地进行曲》MIDI 版（本站绝不自动播放，文明上网！）
+<button id="musicBtn" type="button">▶️ 点我播放</button><span id="musicState">♪ 已静音 ♪</span></div>
+
+<div class="wrap">
+<div class="marquee"><span>📢 工地广播：金博士算命摊开张啦！！老板进来算一卦，不准不要钱（本来就不要钱）！！八字排盘 · 黄历 · 星座 · 生肖 · 解梦 · 姓名 · 合婚 · 塔罗 · 掷筊，全套都有！！力工看事业财运 · 拆除化解犯冲 · 钻眼看透人心！！走过路过不要错过，错过等一年！！📢</span></div>
+<h1 id="mainTitle"><span class="spin-star">⭐</span> 金博士工地算命摊 <span class="spin-star">⭐</span></h1>
+<p style="color:#fff;font-size:19px;line-height:1.9">🏗️ 工地门口支个摊，三兄弟摆摊算命 🏗️<br>
+<span class="blink">★ 今日开张 · 童叟无欺 · 土得掉渣 ★</span><br>
+您是第 <span class="counter visitorCount">000888</span> 位有缘人 <span class="sticker tilt-r">回头客免排队</span><br>
+<span class="spin-mail">📧</span> 联系站长：<a href="#guestbook" style="color:var(--yellow);font-weight:bold">jinboshi@gongdi.example</a>（留言簿回得更快！）</p>
+<hr class="rainbow">
+
+<div class="stall" id="stall">
+ <div class="awning"></div>
+ <div class="sun">☀️</div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="crane">🏗️</div>
+ <div class="lantern l">🏮</div><div class="lantern r">🏮</div>
+ <div class="shout">📣 老板别划走！算一卦再走，不准你砸我摊子！！</div>
+ <div class="brothers">
+  <div class="brother yan" data-who="yan"><div class="bubble"></div><div class="shadow"></div>
+   <img src="/static/yanlaosan.webp" alt="闫老三">
+   <div class="nameplate">🧢 闫老三 · 拆除队长</div></div>
+  <div class="brother jin" data-who="jin"><div class="bubble"></div><div class="shadow"></div>
+   <img src="/static/jinboshi.webp" alt="金博士举牌力工拆除钻眼">
+   <div class="nameplate">🪧 金博士 · 摊主本尊</div></div>
+  <div class="brother xiao" data-who="xiao"><div class="bubble"></div><div class="shadow"></div>
+   <img src="/static/xiaoyanjing.webp" alt="小眼镜">
+   <div class="nameplate">🕶️ 小眼镜 · 气氛组</div></div>
+ </div>
+ <div class="table">🧧 算命桌（桌角有码，卦金随缘，扫不扫都行）🧧 点一点三兄弟，他们嘴碎 · 全套业务往下翻，一样不落</div>
+</div>
+
+<div class="card" id="price"><span class="tape tl"></span>
+<h2>💰 摊位价目表（明码标价，童叟无欺）<span class="tag-hot">HOT!</span></h2>
+<div class="tblwrap"><table>
+<tr><th>业务</th><th>管啥的</th><th>价格</th><th>入口</th></tr>
+<tr><td>📜 今日黄历</td><td>宜忌冲煞吉时，一开页自动奉上</td><td><b>免费</b></td><td><a href="#almanac">去看 →</a></td></tr>
+<tr><td>🎂 生辰八字</td><td>四柱排盘·藏干十神·五行加权·大运表</td><td><span class="strike">¥88</span> <span class="hand">免费！</span></td><td><a href="#birth">去算 →</a></td></tr>
+<tr><td>🎋 摇签筒</td><td>三十六支工地签，心诚则灵</td><td><span class="strike">¥20</span> <span class="hand">免费！</span></td><td><a href="#sign">去摇 →</a></td></tr>
+<tr><td>📅 每日运势</td><td>今日宜忌、幸运色、旺工种</td><td><b>免费</b></td><td><a href="#daily">去看 →</a></td></tr>
+<tr><td>♈ 星座运势</td><td>十二星座爱情事业财运全打分</td><td><b>免费</b></td><td><a href="#constellation">去看 →</a></td></tr>
+<tr><td>🐲 生肖运程</td><td>今年谁最旺，榜单见分晓</td><td><b>免费</b></td><td><a href="#zodiacYear">去看 →</a></td></tr>
+<tr><td>💤 周公解梦</td><td>梦见啥说啥，工地版周公</td><td><b>免费</b></td><td><a href="#dream">去解 →</a></td></tr>
+<tr><td>✍️ 姓名测算</td><td>五格剖象，笔画打分</td><td><b>免费</b></td><td><a href="#name">去测 →</a></td></tr>
+<tr><td>💘 合婚配对</td><td>生肖+星座双查，缘分几分</td><td><span class="strike">¥66</span> <span class="hand">免费！</span></td><td><a href="#match">去配 →</a></td></tr>
+<tr><td>🃏 工地塔罗</td><td>过去现在未来，三张翻牌</td><td><b>免费</b></td><td><a href="#tarot">去抽 →</a></td></tr>
+<tr><td>🌙 掷筊问事</td><td>圣筊笑筊阴筊，老天爷表态</td><td><b>免费</b></td><td><a href="#jiaobei">去掷 →</a></td></tr>
+<tr><td>🐙 工地巡查</td><td>GitHub 仓库 issue 看相贴标签</td><td><b>免费</b></td><td><a href="#github">去巡 →</a></td></tr>
+</table></div>
+<p class="declare">站长宣言：俺金博士把话放这儿——本摊一律免费，桌角那个码是摆设，扫了俺也不知道。去年塔吊师傅老刘算完跳了槽，工资涨了八百，回来请俺吃了碗牛肉面，这就够了。命是地基，楼自己盖；卦是参考，路自己走。谁要是收您钱，那不是俺们摊的，您回来告诉俺，俺去找他！</p>
+<div class="grid3">
+ <div class="biz ligong"><div class="big">🧱</div><h3>力工线</h3><p>看事业财运<br>搬砖命也能搬出金砖<br>地基稳，楼才高</p></div>
+ <div class="biz chaichu"><div class="big">🔨</div><h3>拆除线</h3><p>化解犯冲<br>旧墙不拆，新福不来<br>断舍离是财运开关</p></div>
+ <div class="biz zuanyan"><div class="big">🕳️</div><h3>钻眼线</h3><p>看透人心<br>查 bug 式解惑<br>墙再厚也钻得透</p></div>
+</div>
+</div>
+
+<div class="ad" data-goto="#birth"><div class="adtitle">🌿 祖传秘方 · 包治百病 🌿</div>
+<p style="margin:6px 0"><b>专治：</b>选择困难、半夜 emo、bug 查不出来、甲方改需求！一卦下去，神清气爽！<br>
+<span class="blink">限时免费！！！</span> 点此直达生辰八字 →</p><small>（广告位招租 · 本广告纯属整活，治病请去医院，算命请来本摊）</small></div>
+
+<div class="card" id="almanac">
+<h2>📜 今日黄历（老黄历 · 工地特供）<span class="tag-new">NEW!</span></h2>
+<p>老板，黄历俺给您翻好了，今天干啥不干啥，一眼看清：</p>
+<div class="result show" id="almanacResult">📖 正在翻老黄历，灰有点大，稍等……</div>
+<div class="row" style="margin-top:12px"><button class="small" id="almanacBtn">🔄 再翻一遍</button></div>
+</div>
+
+<div class="card" id="birth"><span class="tape tr"></span>
+<h2>🎂 生辰算命（八字排盘 · 专业摊位版）<span class="tag-hot">HOT!</span></h2>
+<p>报上生辰八字，俺给您排四柱、看藏干十神、称五行轻重、推大运走向——<b>算得准不准，排完您自己看！</b></p>
+<p class="note tilt-l">✏️ 这卦俺最拿手，排盘的本事是跟老家半仙学的，他现在在县城开店，一卦二百。</p>
+<div class="row">
+ <label>尊姓大名 <input id="bName" placeholder="有缘人" size="8"></label>
+ <label>性别
+  <select id="bGender"><option value="male">♂ 男（乾造）</option><option value="female">♀ 女（坤造）</option></select></label>
+ <label>出生年 <input id="bYear" type="number" value="1995" style="width:96px"></label>
+ <label>月 <input id="bMonth" type="number" value="6" min="1" max="12" style="width:70px"></label>
+ <label>日 <input id="bDay" type="number" value="15" min="1" max="31" style="width:70px"></label>
+ <label>时（0-23） <input id="bHour" type="number" value="12" min="0" max="23" style="width:80px"></label>
+ <button id="birthBtn">🔮 开算！</button>
+</div>
+<div class="result" id="birthResult"></div>
+</div>
+
+<div class="card center" id="sign">
+<h2>🎋 摇签筒 · 抽一支工地签（共三十六签）</h2>
+<div class="tube" id="tube" title="点我摇签">🎋</div>
+<p>点签筒摇一摇，心诚则灵。老板，心里默念您要问的事儿——</p>
+<p class="note tilt-r">✏️ 签筒是小眼镜拿 PVC 管做的，摇起来哗啦响，别嫌弃。</p>
+<button id="signBtn">🙏 摇签</button>
+<div class="result" id="signResult" style="text-align:left"></div>
+</div>
+
+<div class="card" id="daily">
+<h2>📅 每日运势（按名字算，今日份）</h2>
+<div class="row">
+ <label>名字 <input id="dName" placeholder="有缘人" size="10"></label>
+ <button id="dailyBtn">🌅 看今日运势</button>
+</div>
+<div class="result" id="dailyResult"></div>
+</div>
+
+<div class="card" id="ask">
+<h2>❓ 问事（金博士智能解惑）</h2>
+<div class="row">
+ <input id="askInput" placeholder="比如：今年财运怎么样？/ 这个 bug 啥时候修好？/ 感情有戏吗？" style="flex:1;min-width:240px">
+ <button id="askBtn">🪧 问金博士</button>
+</div>
+<div class="row" style="margin-top:10px">
+ <button class="quick small">今年财运怎么样</button><button class="quick small">工作要不要跳槽</button>
+ <button class="quick small">感情有戏吗</button><button class="quick small">bug 啥时候修好</button>
+</div>
+<div class="result" id="askResult"></div>
+</div>
+
+<div class="card" id="constellation">
+<h2>♈ 星座运势（十二星座，点哪个看哪个）<span class="tag-new">NEW!</span></h2>
+<p>老板您啥星座？点一下，爱情事业财运全给您打分。也可以一口气看全部，顺带瞅瞅<b>今日运势榜</b>谁排第一！</p>
+<div class="grid4" id="signGrid"></div>
+<div class="row" style="margin-top:14px"><button id="allSignBtn">🌌 十二星座全看 + 运势榜</button></div>
+<div class="result" id="constResult"></div>
+</div>
+
+<div class="card" id="zodiacYear">
+<h2>🐲 生肖运程（今年谁最旺）<span class="tag-new">NEW!</span></h2>
+<p>十二生肖今年运势大排行，属啥的自己找座位，旺的别骄傲，弱的来摊上化解化解。</p>
+<div class="row"><button id="zodiacBtn">🐉 查看今年生肖运程</button></div>
+<div class="result" id="zodiacResult"></div>
+</div>
+
+<div class="ad" data-goto="#tarot"><div class="adtitle">🧱 金博士牌水泥 · 用了都说好 🧱</div>
+<p style="margin:6px 0">凝固快、强度高、还带运势加成！盖房子的、补墙的、糊 bug 的，都说好！<br>
+<span class="blink">买一送一（送塔罗一抽）！！！</span> 点此去抽工地塔罗 →</p>
+<small>（广告位招租 · 水泥是假的，塔罗是真的，免费的）</small></div>
+
+<div class="card" id="dream">
+<h2>💤 周公解梦（工地版周公）<span class="tag-new">NEW!</span></h2>
+<p>昨晚梦见啥了？说给俺听听，吉凶祸福给您说道说道。</p>
+<div class="row">
+ <input id="dreamInput" placeholder="比如：梦见掉牙 / 梦见发大水 / 梦见中彩票" style="flex:1;min-width:220px">
+ <button id="dreamBtn">💭 解梦</button>
+</div>
+<div class="row" style="margin-top:10px">
+ <button class="dreamQuick small">梦见掉牙</button><button class="dreamQuick small">梦见蛇</button>
+ <button class="dreamQuick small">梦见发大水</button><button class="dreamQuick small">梦见中彩票</button>
+ <button class="dreamQuick small">梦见考试迟到</button>
+</div>
+<div class="result" id="dreamResult"></div>
+</div>
+
+<div class="card" id="name">
+<h2>✍️ 姓名测算（五格剖象 · 笔画打分）<span class="tag-new">NEW!</span></h2>
+<p>名字起得好不好，笔画里见真章。天格人格地格外格总格，五格全给您算明白。</p>
+<div class="row">
+ <label>姓名 <input id="nameInput" placeholder="比如：金博士" size="12"></label>
+ <button id="nameBtn">🖊️ 测一测</button>
+</div>
+<div class="result" id="nameResult"></div>
+</div>
+
+<div class="card" id="match">
+<h2>💘 合婚配对（生肖 + 星座双查）<span class="tag-hot">HOT!</span></h2>
+<p>俩人合不合，先过俺这关。生肖星座都填上，缘分几分立马见分晓。</p>
+<div class="grid2">
+ <div class="mini"><h4>🙋 甲方（您）</h4>
+  <label>生肖 <select id="aZodiac" class="zodiacSel"></select></label><br><br>
+  <label>星座 <select id="aSign" class="signSel"></select></label></div>
+ <div class="mini"><h4>🙋‍♀️ 乙方（对象）</h4>
+  <label>生肖 <select id="bZodiac" class="zodiacSel"></select></label><br><br>
+  <label>星座 <select id="bSign" class="signSel"></select></label></div>
+</div>
+<div class="row" style="margin-top:14px"><button id="matchBtn">💞 算缘分</button></div>
+<div class="result" id="matchResult"></div>
+</div>
+
+<div class="card center" id="tarot">
+<h2>🃏 工地塔罗（抽三张 · 过去现在未来）<span class="tag-new">NEW!</span></h2>
+<p>西洋玩意儿俺也学了点。心里想着一件事，点按钮，三张牌给您翻开看。</p>
+<button id="tarotBtn">🔮 抽三张牌</button>
+<div class="tarotrow" id="tarotRow"></div>
+<div class="result" id="tarotResult" style="text-align:left"></div>
+</div>
+
+<div class="card center" id="jiaobei">
+<h2>🌙 掷筊问事（圣筊 · 笑筊 · 阴筊）<span class="tag-new">NEW!</span></h2>
+<p>拿不准的事儿，掷一对筊杯问问老天爷：<b>圣筊</b>是点头，<b>笑筊</b>是笑而不语，<b>阴筊</b>是摇头。</p>
+<div class="beirow"><div class="bei" id="bei1">筊</div><div class="bei" id="bei2">筊</div></div>
+<button id="jiaobeiBtn">🙏 掷筊</button>
+<div class="result" id="jiaobeiResult" style="text-align:left"></div>
+</div>
+
+<div class="card" id="github">
+<h2>🐙 工地巡查（GitHub 仓库看相）</h2>
+<p>算命摊兼营工地巡查：输入仓库，金博士给每个 issue 贴力工/拆除/钻眼标签。（经 Sprite 的 GitHub connector 调用，钥匙不进工地）</p>
+<div class="row">
+ <input id="repoInput" placeholder="owner/repo，如 octocat/Hello-World" style="flex:1;min-width:220px">
+ <button id="issueBtn">🕳️ 巡查</button>
+</div>
+<div id="issueResult"></div>
+</div>
+
+<div class="card center" id="wheelCard">
+<h2>🎡 工地大转盘（奖品全是土味空奖）</h2>
+<div class="wheel" id="wheel">🧧</div>
+<button id="spinBtn">🎰 转一把</button>
+<p id="wheelResult" style="font-size:19px;font-weight:bold"></p>
+</div>
+
+<div class="card" id="guestbook">
+<h2>📖 留言簿（GeoCities 传统艺能）</h2>
+<p>算完别急着走，墙上留句话，俺三兄弟天天看。</p>
+<p class="note tilt-l">✏️ 骂俺土的也留，俺都看，看完还给您点赞。</p>
+<div class="row">
+ <input id="msgName" placeholder="您的尊姓大名" size="12">
+ <input id="msgText" placeholder="留句话再走，算命摊的墙上见" style="flex:1;min-width:200px">
+ <button id="msgBtn">📌 贴墙上</button>
+</div>
+<div id="messages" style="margin-top:14px"></div>
+</div>
+
+<div class="card center">
+<h2>🔗 友情链接（都是俺老乡开的站）</h2>
+<div class="friendlinks">
+ <a href="#birth">🔮 王半仙在线排盘</a><a href="#sign">🎋 李铁嘴抽签网</a><a href="#dream">💤 周公他二舅解梦</a>
+ <a href="#constellation">♈ 星座小妹运势站</a><a href="#tarot">🃏 塔罗张师傅</a><a href="#match">💘 月老牵线所</a>
+ <a href="#almanac">📜 老黄历批发部</a><a href="#wheelCard">🎡 大转盘游乐场</a><a href="#github">🐙 代码工地巡查队</a>
+ <a href="#guestbook">📖 互踩留言簿联盟</a>
+</div>
+<p style="color:#555">（友链互换请留言簿联系，权重不限，土就行）</p>
+</div>
+
+<div class="card">
+<h2>✉️ 站长寄语</h2>
+<p class="declare">各位老板：俺是站长金博士。这摊子是俺跟闫老三、小眼镜在工地门口支的，遮阳棚是二手市场淘的，灯笼是去年元宵剩的。页面土，俺知道，闫老三说俺审美停在 2003 年，俺说那年俺正红。土归土，每一卦都是真算，黄历是真翻、排盘是真排，糊弄人的事俺不干。您来都来了，算一卦再走；算完留句话，俺三兄弟晚上收摊了一条条看。祝各位地基稳、楼层高、bug 少、甲方不改需求！——金博士 敬上<span class="seal">金博士<br>专用章</span></p>
+</div>
+
+<p class="center" style="color:#fff;line-height:2">🚧 <span class="blink">UNDER CONSTRUCTION</span> 本摊位永久施工中 🚧<br>
+最佳分辨率 1024×768 · 建议使用 IE 6.0 浏览器 · 256 色显示效果最佳<br>
+本站已被访问 <span class="counter visitorCount">000888</span> 次 · 您是第 <span class="counter visitorCount">000888</span> 位有缘人</p>
+<hr class="rainbow">
+<footer>
+🌐 <b>金博士 WebRing</b> 🌐<br>
+<a href="#stall">← 上一家摊</a> · <a href="#tarot">随机摊位</a> · <a href="#guestbook">留言簿</a> · <a href="#stall">下一家摊 →</a><br>
+金博士工地算命摊 © 2026 · 闫老三 / 金博士 / 小眼镜 三兄弟出品 · 版权所有 仿冒必究<br>
+<i>Dr. Jin's Construction-Site Fortune Stall: the tackiest fortune-telling agent on a Fly.io Sprite. BaZi charting, almanac, zodiac, constellations, dreams, names, matchmaking, tarot and moon blocks — all free, all tacky, all working. Labor / Demolition / Drilling = career &amp; wealth / breaking bad luck / seeing through people (and bugs). Ugly on purpose.</i>
+</footer>
+</div>
+
+<div class="fakepop" id="fakepop" role="dialog" aria-label="中奖弹窗">
+ <button class="x" id="fakepopX" aria-label="关闭">✕</button>
+ <b>🎉 恭喜您中奖了！！！</b>
+ <p style="margin:8px 0">您被抽中为本站第 <span class="counter visitorCount">000888</span> 位幸运访客！<br>
+ 奖品：<b>免费算命全套</b>（本来就免费）🧧</p>
+ <button class="small" id="fakepopGo">🎁 立即领取（去算一卦）</button>
+</div>
+<div class="rain" id="rain"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arr=v=>Array.isArray(v)?v:(v==null||v===""?[]:[v]);
+const num=v=>{const n=Number(v);return isFinite(n)?n:0;};
+async function postJSON(url,data){
+ const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ let out=null;try{out=await r.json();}catch(e){throw new Error("摊子信号不好（返回不是 JSON）");}
+ return out;
+}
+async function fortune(type,payload){
+ const out=await postJSON("/api/fortune",Object.assign({type:type},payload||{}));
+ if(!out||typeof out!=="object")throw new Error("金博士没回话，再试一次");
+ if(out.error)throw new Error(out.error);
+ return out;
+}
+function showErr(box,e){box.classList.add("show");box.innerHTML="⚠️ "+esc(e&&e.message?e.message:e)+"（别急，缓口气再点一次）";}
+async function withBtn(btn,fn){
+ if(btn){btn.disabled=true;var old=btn.textContent;btn.textContent="⏳ 掐指一算中……";}
+ try{await fn();}finally{if(btn){btn.disabled=false;btn.textContent=old;}}
+}
+const EL_COLOR={"金":"#c0c0c0","木":"#1a9e3c","水":"#222","火":"#e60012","土":"#e6a817"};
+const elChip=(el,text)=>'<span class="chip el-'+esc(el||"土")+'">'+esc(text==null?el:text)+"</span>";
+function stars(score){
+ let s=num(score);if(s>5)s=s/20; /* 0-100 -> 0-5 */
+ s=Math.max(0,Math.min(5,Math.round(s)));
+ return '<span class="stars">'+"★".repeat(s)+"☆".repeat(5-s)+"</span>";
+}
+function barLine(label,val,max,color){
+ const pct=Math.max(0,Math.min(100,num(val)/Math.max(1,num(max))*100));
+ return '<div class="barline"><span style="min-width:44px">'+esc(label)+'</span><div class="track"><div class="fill" style="width:'+pct+'%;background:'+(color||"#ff7f00")+'"></div></div><b>'+esc(val)+"</b></div>";
+}
+const SIGNS=[["白羊座","♈","3.21-4.19"],["金牛座","♉","4.20-5.20"],["双子座","♊","5.21-6.21"],["巨蟹座","♋","6.22-7.22"],
+ ["狮子座","♌","7.23-8.22"],["处女座","♍","8.23-9.22"],["天秤座","♎","9.23-10.23"],["天蝎座","♏","10.24-11.22"],
+ ["射手座","♐","11.23-12.21"],["摩羯座","♑","12.22-1.19"],["水瓶座","♒","1.20-2.18"],["双鱼座","♓","2.19-3.20"]];
+const ZODIACS=[["鼠","🐭"],["牛","🐮"],["虎","🐯"],["兔","🐰"],["龙","🐲"],["蛇","🐍"],["马","🐴"],["羊","🐑"],["猴","🐵"],["鸡","🐔"],["狗","🐶"],["猪","🐷"]];
+const zEmoji=z=>{const f=ZODIACS.find(x=>String(z||"").indexOf(x[0])>=0);return f?f[1]:"🐲";};
+const sEmoji=s=>{const f=SIGNS.find(x=>String(s||"").indexOf(x[0].slice(0,2))>=0);return f?f[1]:"♈";};
+
+/* ===== 三兄弟说话气泡 ===== */
+const LINES={yan:["稳住，能赢。","地基打牢，命就稳。","大哥把话放这：踏实干。","拆除犯冲，找我。","老板，黄历看了没？"],
+ jin:["力工！拆除！钻眼！","牌子举好了，算命开始。","命是地基，楼自己盖。","不准不要钱，本来就不要钱。","键盘敲 jinboshi，有惊喜。","老板，进来算一卦！"],
+ xiao:["哈哈，笑一个！","墨镜一戴，运气就来。","请我喝汽水，我细说。","气氛组就位！","塔罗俺也会，刚学的！"]};
+let jinClicks=0;
+document.querySelectorAll(".brother").forEach(el=>{
+ el.addEventListener("click",()=>{
+  const who=el.dataset.who,b=el.querySelector(".bubble");
+  let line=LINES[who][Math.floor(Math.random()*LINES[who].length)];
+  if(who==="jin"&&++jinClicks>=6){line="🤫 彩蛋线索：键盘敲 jinboshi！";jinClicks=0;}
+  b.textContent=line;b.classList.add("show");
+  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("show"),2600);
+ });
+});
+setInterval(()=>{if(document.hidden)return;
+ const els=[...document.querySelectorAll(".brother")];
+ els[Math.floor(Math.random()*els.length)].click();},7000);
+
+/* ===== 今日黄历（打开自动加载） ===== */
+async function loadAlmanac(){
+ const box=$("almanacResult");
+ try{
+  const o=await fortune("almanac");
+  const yi=arr(o.yi),ji=arr(o.ji),hours=arr(o.lucky_hours);
+  box.innerHTML='<h3 class="center">📜 '+esc(o.date||"今日")+(o.lunar?" · 农历"+esc(o.lunar):"")+"</h3>"
+   +'<div class="tblwrap"><table><tr><th>干支日</th><th>值日生肖</th><th>冲</th><th>煞</th></tr><tr><td class="bigchar">'
+   +esc(o.ganzhi_day||"—")+"</td><td>"+zEmoji(o.zodiac_day)+" "+esc(o.zodiac_day||"—")+"</td><td>"
+   +esc(o.chong||"—")+"</td><td>"+esc(o.sha||"—")+"</td></tr></table></div>"
+   +(yi.length?'<p>✅ <b>宜：</b>'+yi.map(x=>'<span class="chip" style="background:#eaffea">'+esc(x)+"</span>").join("")+"</p>":"")
+   +(ji.length?'<p>❌ <b>忌：</b>'+ji.map(x=>'<span class="chip" style="background:#ffecec">'+esc(x)+"</span>").join("")+"</p>":"")
+   +(hours.length?'<p>🕐 <b>吉时：</b>'+hours.map(esc).join("、")+"</p>":"")
+   +'<p style="color:#888">黄历是老祖宗的经验，工地开工前瞅一眼，不吃亏。</p>';
+ }catch(e){showErr(box,e);}
+}
+$("almanacBtn").onclick=()=>withBtn($("almanacBtn"),loadAlmanac);
+loadAlmanac();
+
+/* ===== 生辰八字：四柱表 + 五行加权 + 大运表 ===== */
+function pillarCell(p){
+ const value=String(p.value||((p.stem||"")+(p.branch||"")));
+ const stem=p.stem||value.charAt(0)||"—",branch=p.branch||value.charAt(1)||"—";
+ const hidden=arr(p.hidden).map(h=>{
+   if(typeof h==="string")return esc(h);
+   return elChip(h.element,(h.stem||"")+(h.weight!=null?"·"+h.weight:""));
+ }).join(" ");
+ return {stem:stem,branch:branch,hidden:hidden||"—",god:p.ten_god||"—",
+  stemEl:p.stem_element||"",branchEl:p.branch_element||"",label:p.label||""};
+}
+$("birthBtn").onclick=()=>withBtn($("birthBtn"),async()=>{
+ const box=$("birthResult");
+ try{
+  const o=await fortune("birth",{name:$("bName").value,gender:$("bGender").value,
+   year:+$("bYear").value,month:+$("bMonth").value,day:+$("bDay").value,hour:+$("bHour").value});
+  const pillars=arr(o.pillars).map(pillarCell);
+  const pillarTable=pillars.length?'<div class="tblwrap"><table><tr><th></th>'
+   +pillars.map(p=>"<th>"+esc(p.label)+"</th>").join("")+"</tr>"
+   +"<tr><th>天干</th>"+pillars.map(p=>'<td><span class="bigchar">'+esc(p.stem)+"</span><br>"+(p.stemEl?elChip(p.stemEl):"")+"</td>").join("")+"</tr>"
+   +"<tr><th>地支</th>"+pillars.map(p=>'<td><span class="bigchar">'+esc(p.branch)+"</span><br>"+(p.branchEl?elChip(p.branchEl):"")+"</td>").join("")+"</tr>"
+   +"<tr><th>藏干</th>"+pillars.map(p=>"<td>"+p.hidden+"</td>").join("")+"</tr>"
+   +"<tr><th>十神</th>"+pillars.map(p=>"<td><b>"+esc(p.god)+"</b></td>").join("")+"</tr></table></div>":"";
+  const elems=o.elements&&typeof o.elements==="object"?Object.entries(o.elements):[];
+  const maxEl=Math.max.apply(null,elems.map(e=>num(e[1])).concat([1]));
+  const elemBars=elems.map(([e,n])=>'<div class="elembar">'+elChip(e)
+   +'<div class="track"><div class="fill" style="width:'+(num(n)/maxEl*100)+'%;background:'+(EL_COLOR[e]||"#ff7f00")+'"></div></div>'
+   +'<span class="num">'+esc(n)+"</span></div>").join("");
+  const missing=arr(o.missing);
+  const tenGods=arr(o.ten_gods);
+  let dayunHtml="";
+  if(o.dayun&&arr(o.dayun.steps).length){
+   const d=o.dayun;
+   dayunHtml="<h3>🌊 大运走势"+(d.direction?"（"+esc(d.direction)+"）":"")
+    +(d.start_age!=null?" · "+esc(d.start_age)+"岁起运":"")+"</h3>"
+    +'<div class="tblwrap"><table><tr><th>年龄</th>'+arr(d.steps).map(s=>"<td><b>"+esc(s.age)+"</b>岁起</td>").join("")
+    +"</tr><tr><th>大运</th>"+arr(d.steps).map(s=>'<td><span class="bigchar">'+esc(s.ganzhi||"")+"</span><br>"
+      +(s.element?elChip(s.element):"")+"</td>").join("")+"</tr></table></div>";
+  }
+  const lucky=o.lucky||{};
+  box.classList.add("show");
+  box.innerHTML='<h3 class="center">🧧 '+esc(o.name||"有缘人")+(o.zodiac?" · 属"+zEmoji(o.zodiac)+esc(o.zodiac):"")
+   +(o.ganzhi_year?" · "+esc(o.ganzhi_year):"")+" 🧧</h3>"
+   +(o.day_master?'<p class="center">日主：<b>'+esc(o.day_master)+"</b>（命盘的「包工头」，全盘围着它转）</p>":"")
+   +pillarTable
+   +(elems.length?"<h3>⚖️ 五行加权（藏干也算数，称得准）</h3>"+elemBars:"")
+   +(missing.length?"<p><b>缺啥：</b>"+missing.map(m=>elChip(m)).join("")+"</p>":"<p><b>五行俱全</b>，地基齐整！</p>")
+   +(o.advice?"<p>"+esc(o.advice)+"</p>":"")
+   +(tenGods.length?"<p><b>十神一览：</b>"+tenGods.map(g=>'<span class="chip" style="background:#e8f0ff">'+esc(typeof g==="string"?g:(g.name||g.ten_god||JSON.stringify(g)))+"</span>").join("")+"</p>":"")
+   +(o.pattern?"<p><b>命格：</b>"+esc(o.pattern)+"</p>":"")
+   +(o.career?"<p><b>业务线：</b>"+esc(o.career)+"</p>":"")
+   +((lucky.color||lucky.number!=null||lucky.direction)?"<p><b>幸运色</b> "+esc(lucky.color||"—")+" · <b>幸运数</b> "+esc(lucky.number==null?"—":lucky.number)+" · <b>旺方</b> "+esc(lucky.direction||"—")+"</p>":"")
+   +dayunHtml
+   +arr(o.brothers).map(b=>"<p>"+esc(b.who)+"：「"+esc(b.say)+"」</p>").join("")
+   +(o.note?'<p style="color:#888">'+esc(o.note)+"</p>":"");
+ }catch(e){showErr(box,e);}
+});
+
+/* ===== 抽签 ===== */
+async function drawSign(){
+ const tube=$("tube");tube.classList.remove("shaking");void tube.offsetWidth;tube.classList.add("shaking");
+ const box=$("signResult");
+ try{
+  const o=await fortune("sign");
+  setTimeout(()=>{box.classList.add("show");
+   box.innerHTML='<h3 class="center">🎋 第 '+esc(o.number)+' 签 · '+esc(o.title)+' · <span class="badge">'+esc(o.level)+"</span></h3>"
+    +'<div class="poem">'+arr(o.poem).map(esc).join("<br>")+"</div>"
+    +"<p><b>白话解签：</b>"+esc(o.explain)+"</p><p>✅ "+esc(o.yi)+"　❌ "+esc(o.ji)+"</p>";},900);
+ }catch(e){showErr(box,e);}
+}
+$("signBtn").onclick=drawSign;$("tube").onclick=drawSign;
+
+/* ===== 每日运势 ===== */
+$("dailyBtn").onclick=()=>withBtn($("dailyBtn"),async()=>{
+ const box=$("dailyResult");
+ try{
+  const o=await fortune("daily",{name:$("dName").value});
+  box.classList.add("show");
+  box.innerHTML='<h3 class="center">📅 '+esc(o.date)+" · "+esc(o.name)+' 今日运势</h3>'
+   +'<div class="center"><span class="scorebig">'+esc(o.score)+'</span> 分<br>'+stars(o.score)+"</div>"
+   +"<p>✅ <b>宜：</b>"+arr(o.yi).map(esc).join("、")+"</p><p>❌ <b>忌：</b>"+arr(o.ji).map(esc).join("、")+"</p>"
+   +"<p><b>幸运色</b> "+esc(o.lucky_color)+" · <b>幸运数</b> "+esc(o.lucky_number)+" · <b>今日旺工种</b> "+esc(o.lucky_job)+"</p>"
+   +"<p>📢 今日语录：「"+esc(o.quote)+"」</p>";
+ }catch(e){showErr(box,e);}
+});
+
+/* ===== 问事 ===== */
+async function ask(q){
+ const box=$("askResult");
+ try{
+  const o=await fortune("ask",{text:q});
+  const s=o.sign||{};
+  box.classList.add("show");
+  box.innerHTML="<p>❓ <b>"+esc(o.question||q)+"</b></p><p>🪧 <b>金博士批：</b>"+esc(o.answer)+"</p>"
+   +(s.number!=null?"<p>🎋 佐证签：第 "+esc(s.number)+" 签「"+esc(s.title)+"」"+esc(s.level)+"——"+esc(s.explain)+"</p>":"")
+   +arr(o.brothers).map(b=>"<p>"+esc(b.who)+"：「"+esc(b.say)+"」</p>").join("");
+ }catch(e){showErr(box,e);}
+}
+$("askBtn").onclick=()=>withBtn($("askBtn"),()=>ask($("askInput").value));
+$("askInput").addEventListener("keydown",e=>{if(e.key==="Enter")ask(e.target.value);});
+document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>{$("askInput").value=b.textContent;ask(b.textContent);});
+
+/* ===== 星座运势 + 运势榜 ===== */
+$("signGrid").innerHTML=SIGNS.map(s=>'<button type="button" class="pick" data-sign="'+s[0]+'"><span class="ico">'+s[1]+"</span><b>"+s[0]+"</b><br><small>"+s[2]+"</small></button>").join("");
+function constCard(c,top){
+ const max=Math.max(100,num(c.score),num(c.love),num(c.career),num(c.wealth));
+ return '<div class="mini'+(top?" top":"")+'"><h4>'+sEmoji(c.sign)+" "+esc(c.sign)+(top?" 👑":"")+"</h4>"
+  +'<div class="center"><span class="scorebig" style="font-size:36px">'+esc(c.score)+"</span> 分 "+stars(c.score)+"</div>"
+  +barLine("💘 爱情",c.love,max,"#ff4d8d")+barLine("🧱 事业",c.career,max,"#1a9e3c")+barLine("💰 财运",c.wealth,max,"#e6a817")
+  +(c.lucky_color?"<p><b>幸运色：</b>"+esc(c.lucky_color)+"</p>":"")
+  +(c.comment?"<p>"+esc(c.comment)+"</p>":"")+"</div>";
+}
+async function loadConstellation(sign){
+ const box=$("constResult");box.classList.add("show");box.innerHTML="🌌 正在夜观星象，望远镜擦一擦……";
+ try{
+  const o=await fortune("constellation",sign?{sign:sign}:{});
+  const list=arr(o.list);
+  if(!list.length){box.innerHTML="⚠️ 星星今天躲云里了，再试一次。";return;}
+  const sorted=list.slice().sort((a,b)=>num(b.score)-num(a.score));
+  const rank=list.length>1?'<h3>🏆 今日星座运势榜（前五名）</h3><ol class="rank">'
+   +sorted.slice(0,5).map(c=>"<li>"+sEmoji(c.sign)+" <b>"+esc(c.sign)+"</b> —— "+esc(c.score)+" 分 "+stars(c.score)+"</li>").join("")+"</ol>":"";
+  const shown=sign&&list.length>1?list.filter(c=>String(c.sign).indexOf(sign.slice(0,2))>=0):list;
+  box.innerHTML=rank+'<div class="grid3">'+(shown.length?shown:list).map(c=>constCard(c,sorted[0]&&c.sign===sorted[0].sign&&list.length>1)).join("")+"</div>";
+ }catch(e){showErr(box,e);}
+}
+document.querySelectorAll("#signGrid .pick").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#signGrid .pick").forEach(x=>x.classList.remove("sel"));
+ b.classList.add("sel");loadConstellation(b.dataset.sign);
+});
+$("allSignBtn").onclick=()=>withBtn($("allSignBtn"),()=>loadConstellation(null));
+
+/* ===== 生肖运程 ===== */
+$("zodiacBtn").onclick=()=>withBtn($("zodiacBtn"),async()=>{
+ const box=$("zodiacResult");box.classList.add("show");box.innerHTML="🐉 十二生肖排队进场中……";
+ try{
+  const o=await fortune("zodiac_year");
+  const list=arr(o.list);
+  if(!list.length){box.innerHTML="⚠️ 生肖们还没到齐，再试一次。";return;}
+  const sorted=list.slice().sort((a,b)=>num(b.score)-num(a.score));
+  box.innerHTML='<h3 class="center">🐲 '+esc(o.year||"今年")+'年生肖运程</h3>'
+   +'<h3>🏆 今年生肖运势榜（前五名）</h3><ol class="rank">'
+   +sorted.slice(0,5).map(c=>"<li>"+zEmoji(c.zodiac)+" <b>属"+esc(c.zodiac)+"</b> —— "+esc(c.score)+" 分 "+stars(c.score)+"</li>").join("")+"</ol>"
+   +'<div class="grid3">'+list.map(c=>'<div class="mini'+(sorted[0]&&c.zodiac===sorted[0].zodiac?" top":"")+'"><h4>'
+     +zEmoji(c.zodiac)+" 属"+esc(c.zodiac)+(sorted[0]&&c.zodiac===sorted[0].zodiac?" 👑 今年最旺":"")+"</h4>"
+     +'<div class="center"><span class="scorebig" style="font-size:34px">'+esc(c.score)+"</span> 分 "+stars(c.score)+"</div>"
+     +(c.comment?"<p>"+esc(c.comment)+"</p>":"")
+     +(c.lucky?"<p><b>开运贴士：</b>"+esc(typeof c.lucky==="string"?c.lucky:JSON.stringify(c.lucky))+"</p>":"")
+     +"</div>").join("")+"</div>";
+ }catch(e){showErr(box,e);}
+});
+
+/* ===== 解梦 ===== */
+async function dream(q){
+ const box=$("dreamResult");
+ if(!String(q||"").trim()){box.classList.add("show");box.innerHTML="⚠️ 先说说梦见啥了，俺才好解。";$("dreamInput").focus();return;}
+ try{
+  const o=await fortune("dream",{text:q});
+  const matches=arr(o.matches);
+  box.classList.add("show");
+  box.innerHTML="<h3>💤 梦境解析：「"+esc(q)+"」</h3>"
+   +(matches.length?matches.map(m=>'<div class="mini" style="margin:8px 0"><h4>🔑 关键词：'+esc(m.keyword)+"</h4>"
+     +"<p><b>寓意：</b>"+esc(m.meaning)+"</p>"+(m.advice?"<p><b>金博士建议：</b>"+esc(m.advice)+"</p>":"")+"</div>").join("")
+     :"<p>"+esc(o.fallback||"这梦有点野，周公也得挠头。")+"</p>")
+   +(matches.length&&o.fallback?"<p>"+esc(o.fallback)+"</p>":"");
+ }catch(e){showErr(box,e);}
+}
+$("dreamBtn").onclick=()=>withBtn($("dreamBtn"),()=>dream($("dreamInput").value));
+$("dreamInput").addEventListener("keydown",e=>{if(e.key==="Enter")dream(e.target.value);});
+document.querySelectorAll(".dreamQuick").forEach(b=>b.onclick=()=>{$("dreamInput").value=b.textContent;dream(b.textContent);});
+
+/* ===== 姓名测算 ===== */
+$("nameBtn").onclick=()=>withBtn($("nameBtn"),async()=>{
+ const box=$("nameResult");const name=$("nameInput").value.trim();
+ if(!name){box.classList.add("show");box.innerHTML="⚠️ 先把名字写上，空着俺没法测。";$("nameInput").focus();return;}
+ try{
+  const o=await fortune("name",{name:name});
+  const strokes=arr(o.strokes);
+  const chars=String(o.name||name).split("");
+  const strokeTable=strokes.length?'<div class="tblwrap"><table><tr><th>字</th>'
+   +chars.map(c=>'<td class="bigchar">'+esc(c)+"</td>").join("")+"</tr><tr><th>笔画</th>"
+   +strokes.map(s=>"<td><b>"+esc(typeof s==="object"?(s.strokes!=null?s.strokes:s.value):s)+"</b> 画</td>").join("")+"</tr></table></div>":"";
+  const grids=o.grids&&typeof o.grids==="object"?Object.entries(o.grids):[];
+  const gridTable=grids.length?'<div class="tblwrap"><table><tr><th>五格</th>'
+   +grids.map(([k])=>"<th>"+esc(k)+"</th>").join("")+"</tr><tr><th>数理</th>"
+   +grids.map(([,v])=>'<td><span class="scorebig" style="font-size:32px">'+esc(v&&typeof v==="object"?v.value:v)+"</span></td>").join("")
+   +"</tr>"+(grids.some(([,v])=>v&&typeof v==="object"&&v.comment)
+     ?"<tr><th>批语</th>"+grids.map(([,v])=>"<td>"+esc(v&&typeof v==="object"?(v.comment||"—"):"—")+"</td>").join("")+"</tr>":"")
+   +"</table></div>":"";
+  box.classList.add("show");
+  box.innerHTML='<h3 class="center">✍️ 「'+esc(o.name||name)+'」姓名测算</h3>'
+   +(o.score!=null?'<div class="center"><span class="scorebig">'+esc(o.score)+'</span> 分<br>'+stars(o.score)+"</div>":"")
+   +strokeTable+gridTable
+   +(o.comment?"<p><b>金博士总批：</b>"+esc(o.comment)+"</p>":"");
+ }catch(e){showErr(box,e);}
+});
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameBtn").click();});
+
+/* ===== 合婚配对 ===== */
+document.querySelectorAll(".zodiacSel").forEach(sel=>{
+ sel.innerHTML=ZODIACS.map(z=>'<option value="'+z[0]+'">'+z[1]+" 属"+z[0]+"</option>").join("");
+});
+document.querySelectorAll(".signSel").forEach(sel=>{
+ sel.innerHTML=SIGNS.map(s=>'<option value="'+s[0]+'">'+s[1]+" "+s[0]+"</option>").join("");
+});
+$("bZodiac").selectedIndex=4;$("bSign").selectedIndex=4;
+$("matchBtn").onclick=()=>withBtn($("matchBtn"),async()=>{
+ const box=$("matchResult");
+ try{
+  const o=await fortune("match",{a_zodiac:$("aZodiac").value,b_zodiac:$("bZodiac").value,
+   a_sign:$("aSign").value,b_sign:$("bSign").value});
+  const hearts=Math.max(0,Math.min(5,Math.round(num(o.score)/20)));
+  box.classList.add("show");
+  box.innerHTML='<h3 class="center">💘 '+zEmoji($("aZodiac").value)+"属"+esc($("aZodiac").value)+"·"+esc($("aSign").value)
+   +" ❤️ "+zEmoji($("bZodiac").value)+"属"+esc($("bZodiac").value)+"·"+esc($("bSign").value)+"</h3>"
+   +'<div class="center"><span class="scorebig">'+esc(o.score)+'</span> 分<br><span style="font-size:26px">'
+   +"💖".repeat(hearts)+"🤍".repeat(5-hearts)+"</span></div>"
+   +(o.comment?"<p><b>缘分批语：</b>"+esc(o.comment)+"</p>":"")
+   +(o.advice?"<p><b>相处建议：</b>"+esc(o.advice)+"</p>":"");
+ }catch(e){showErr(box,e);}
+});
+
+/* ===== 工地塔罗：三张翻牌 ===== */
+function tarotBacks(){
+ $("tarotRow").innerHTML=["过去","现在","未来"].map(p=>'<div class="tcard"><div class="tinner">'
+  +'<div class="tface tback">🧱<small>金博士塔罗<br>'+p+"</small></div>"
+  +'<div class="tface tfront"></div></div></div>').join("");
+}
+tarotBacks();
+$("tarotBtn").onclick=()=>withBtn($("tarotBtn"),async()=>{
+ const box=$("tarotResult");tarotBacks();box.classList.remove("show");
+ try{
+  const o=await fortune("tarot");
+  const cards=arr(o.cards).slice(0,3);
+  if(!cards.length)throw new Error("牌洗飞了，再抽一次");
+  const els=document.querySelectorAll("#tarotRow .tcard");
+  cards.forEach((c,i)=>{
+   const front=els[i].querySelector(".tfront");
+   front.className="tface tfront"+(c.reversed?" rev":"");
+   front.innerHTML='<div class="pos">'+esc(c.position||["过去","现在","未来"][i])+"</div>"
+    +'<div style="font-size:40px">'+(c.reversed?"🙃":"🃏")+"</div>"
+    +'<div class="tname">'+esc(c.name||"神秘牌")+"</div>"
+    +(c.original?'<div class="orig">'+esc(c.original)+"</div>":"")
+    +'<span class="badge" style="background:'+(c.reversed?"#555":"var(--red)")+'">'+(c.reversed?"逆位":"正位")+"</span>"
+    +'<div class="mean">'+esc(c.meaning||"")+"</div>";
+   setTimeout(()=>els[i].classList.add("flipped"),350+i*550);
+  });
+  setTimeout(()=>{box.classList.add("show");
+   box.innerHTML="<h3>🃏 金博士读牌</h3>"+cards.map(c=>"<p><b>"+esc(c.position||"")+" · "+esc(c.name||"")
+    +(c.reversed?"（逆位）":"（正位）")+"：</b>"+esc(c.meaning||"")+"</p>").join("")
+    +"<p>牌面是镜子，路还是自己走。老板，稳住。</p>";},350+cards.length*550+500);
+ }catch(e){showErr(box,e);}
+});
+
+/* ===== 掷筊 ===== */
+$("jiaobeiBtn").onclick=()=>withBtn($("jiaobeiBtn"),async()=>{
+ const box=$("jiaobeiResult"),b1=$("bei1"),b2=$("bei2");
+ [b1,b2].forEach(b=>{b.classList.remove("tossing","flat");void b.offsetWidth;b.classList.add("tossing");});
+ try{
+  const o=await fortune("jiaobei");
+  const result=String(o.result||"");
+  setTimeout(()=>{
+   [b1,b2].forEach(b=>b.classList.remove("tossing","flat"));
+   if(result.indexOf("笑")>=0){b1.classList.add("flat");b2.classList.add("flat");}
+   else if(result.indexOf("阴")>=0){/* 两凸朝上 */}
+   else{b2.classList.add("flat");} /* 圣筊：一凸一平 */
+   b1.textContent=b1.classList.contains("flat")?"平":"凸";
+   b2.textContent=b2.classList.contains("flat")?"平":"凸";
+   box.classList.add("show");
+   box.innerHTML='<h3 class="center">🌙 '+esc(result||"筊象已成")+"</h3>"
+    +(o.meaning?"<p class=\"center\">"+esc(o.meaning)+"</p>":"")
+    +'<p class="center" style="color:#888">圣筊=一凸一平（点头）· 笑筊=两平（笑而不语）· 阴筊=两凸（摇头）</p>';
+  },950);
+ }catch(e){[b1,b2].forEach(b=>b.classList.remove("tossing"));showErr(box,e);}
+});
+
+/* ===== GitHub 工地巡查 ===== */
+$("issueBtn").onclick=()=>withBtn($("issueBtn"),async()=>{
+ const repo=$("repoInput").value.trim(),box=$("issueResult");
+ if(!repo){box.innerHTML="<p>⚠️ 先填仓库名，工地大门才开。</p>";$("repoInput").focus();return;}
+ box.innerHTML="<p>🪧 金博士扛着牌子去巡查了……</p>";
+ try{const r=await fetch("/api/github?repo="+encodeURIComponent(repo));const o=await r.json();
+  if(o.error){box.innerHTML="<p>⚠️ "+esc(o.error)+"</p>";return;}
+  box.innerHTML="<p><b>"+esc(o.repo)+"</b> 共 "+esc(o.count)+" 个 open issue</p>"
+   +(arr(o.issues).map(i=>'<div class="issue"><span class="badge">'+esc(i.emoji)+" "+esc(i.skill)+"</span> "
+    +'<a href="'+esc(i.url)+'" target="_blank" rel="noopener">#'+esc(i.number)+" "+esc(i.title)+"</a> "
+    +"<small>by "+esc(i.author)+"</small></div>").join("")
+    ||"<p>🎉 工地清净，一个 issue 都没有，干净到想挂锦旗。</p>");
+ }catch(e){box.innerHTML="<p>⚠️ 巡查失败："+esc(e.message)+"</p>";}
+});
+$("repoInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("issueBtn").click();});
+
+/* ===== 转盘 ===== */
+let deg=0;const PRIZES=["谢谢惠顾","金博士的微笑一个","再来一次","土味祝福","虚拟锦旗一面","钻眼体验卡","谢谢惠顾","隐藏彩蛋"];
+$("spinBtn").onclick=()=>{deg+=1440+Math.random()*720;$("wheel").style.transform="rotate("+deg+"deg)";
+ const prize=PRIZES[Math.floor(Math.random()*PRIZES.length)];
+ setTimeout(()=>{$("wheelResult").textContent="🎉 抽中："+prize;
+  if(prize==="隐藏彩蛋")rain();},4100);};
+
+/* ===== 留言簿 ===== */
+async function loadMessages(){try{const r=await fetch("/api/messages");const o=await r.json();
+ $("messages").innerHTML=arr(o.messages).map(m=>'<div class="msg">📌 <b>'+esc(m.name)+"</b> <small>"
+  +esc(m.created_at)+" · "+esc(m.id)+"</small><br>"+esc(m.text)+"</div>").join("")
+  ||"<p>墙上还空着，留第一句吧。</p>";}catch(e){}}
+$("msgBtn").onclick=async()=>{const text=$("msgText").value.trim();if(!text)return;
+ await postJSON("/api/messages",{name:$("msgName").value,text:text});$("msgText").value="";loadMessages();};
+loadMessages();
+
+/* ===== 广告条点击直达真功能 ===== */
+document.querySelectorAll(".ad").forEach(ad=>ad.addEventListener("click",()=>{
+ const t=document.querySelector(ad.dataset.goto);if(t)t.scrollIntoView({behavior:"smooth"});
+}));
+
+/* ===== 访客计数器跳动 ===== */
+let visitors=888;
+function paintVisitors(){document.querySelectorAll(".visitorCount").forEach(el=>{
+ el.textContent=String(visitors).padStart(6,"0");});}
+paintVisitors();
+setInterval(()=>{if(document.hidden)return;visitors+=1+Math.floor(Math.random()*3);paintVisitors();},4200);
+
+/* ===== 假弹窗：可关闭 ===== */
+setTimeout(()=>$("fakepop").classList.add("show"),4500);
+$("fakepopX").onclick=()=>$("fakepop").classList.remove("show");
+$("fakepopGo").onclick=()=>{$("fakepop").classList.remove("show");
+ document.querySelector("#birth").scrollIntoView({behavior:"smooth"});};
+
+/* ===== 鼠标拖尾星星 ===== */
+let lastTrail=0;
+document.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse")return;
+ const now=Date.now();if(now-lastTrail<45)return;lastTrail=now;
+ const s=document.createElement("span");s.className="trail";
+ s.textContent=["⭐","✨","🌟","💫"][Math.floor(Math.random()*4)];
+ s.style.left=(e.clientX-8)+"px";s.style.top=(e.clientY-8)+"px";
+ document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+});
+
+/* ===== 背景音乐：点按钮才播（WebAudio 土味 MIDI） ===== */
+let audioCtx=null,musicTimer=null,noteIdx=0;
+const MELODY=[523,587,659,784,659,587,523,440,523,587,659,587,523,0,392,440];
+$("musicBtn").onclick=()=>{
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;
+  $("musicBtn").textContent="▶️ 点我播放";$("musicState").textContent="♪ 已静音 ♪";return;}
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const playNote=()=>{
+   const f=MELODY[noteIdx++%MELODY.length];if(!f)return;
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type="square";osc.frequency.value=f;
+   gain.gain.setValueAtTime(.045,audioCtx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.32);
+   osc.connect(gain).connect(audioCtx.destination);
+   osc.start();osc.stop(audioCtx.currentTime+.34);
+  };
+  playNote();musicTimer=setInterval(playNote,340);
+  $("musicBtn").textContent="⏸️ 暂停音乐";$("musicState").textContent="♪ 播放中：《工地进行曲》♪";
+ }catch(e){$("musicState").textContent="♪ 您的浏览器不支持 MIDI 播放 ♪";}
+};
+
+/* ===== 隐藏彩蛋：红包雨 ===== */
+function rain(){const box=$("rain");box.innerHTML="";box.style.display="block";
+ for(let i=0;i<50;i++){const s=document.createElement("span");
+  s.textContent=["🧧","🧨","🧱","⭐","🏮"][i%5];s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=(Math.random()*1.2)+"s";box.appendChild(s);}
+ setTimeout(()=>box.style.display="none",5200);}
+let typed="";document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ typed=(typed+e.key.toLowerCase()).slice(-8);if(typed.endsWith("jinboshi"))rain();});
+let titleClicks=0;$("mainTitle").addEventListener("click",()=>{
+ if(++titleClicks>=5){rain();titleClicks=0;}});
+</script>
+</body>
+</html>
